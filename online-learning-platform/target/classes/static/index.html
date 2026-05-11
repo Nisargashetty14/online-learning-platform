@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LearnHub — Online Learning</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header" id="site-header"></header>
+    <main>
+      <section class="hero">
+        <h1>Learn at your pace</h1>
+        <p>
+          Browse featured courses, enroll in seconds, and track lesson progress.
+          Your enrollments and completion state stay on this device via
+          localStorage.
+        </p>
+        <a class="btn btn-primary" href="/courses.html">Explore courses</a>
+      </section>
+      <h2 class="section-title">Featured courses</h2>
+      <div id="featured" class="card-grid loading">Loading…</div>
+    </main>
+    <script src="/js/storage.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/nav.js"></script>
+    <script src="/js/home.js"></script>
+  </body>
+</html>

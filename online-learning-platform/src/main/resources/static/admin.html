@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin — LearnHub</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header" id="site-header"></header>
+    <main>
+      <h1 class="section-title" style="margin-top: 0">Course admin</h1>
+      <p style="color: var(--muted); margin-top: -0.5rem">
+        Create and edit courses and lessons. Changes are stored in the server database (H2 by default).
+      </p>
+      <div class="admin-layout" style="margin-top: 1.5rem">
+        <div class="panel">
+          <h2>Courses</h2>
+          <div id="course-list"></div>
+          <button type="button" class="btn btn-secondary" id="new-course" style="margin-top: 1rem">
+            New course
+          </button>
+        </div>
+        <div class="panel form" id="editor">
+          <h2 id="editor-title">Edit course</h2>
+          <input type="hidden" id="edit-id" />
+          <div class="row">
+            <label for="title">Title</label>
+            <input id="title" type="text" required />
+          </div>
+          <div class="row">
+            <label for="description">Description</label>
+            <textarea id="description"></textarea>
+          </div>
+          <div class="row">
+            <label for="durationHours">Duration (hours)</label>
+            <input id="durationHours" type="number" min="0" step="0.5" value="1" />
+          </div>
+          <div class="row">
+            <label for="imageUrl">Image URL</label>
+            <input id="imageUrl" type="text" placeholder="https://..." />
+          </div>
+          <div class="row">
+            <label><input type="checkbox" id="featured" /> Featured</label>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem">
+            <button type="button" class="btn btn-primary" id="save-course">Save course</button>
+            <button type="button" class="btn btn-danger" id="delete-course" hidden>Delete course</button>
+          </div>
+          <hr style="border: none; border-top: 1px solid rgba(148,163,184,0.2); margin: 1.5rem 0" />
+          <h2 style="font-size: 1rem">Lessons</h2>
+          <div id="lesson-editor" style="display: none">
+            <div class="row">
+              <label for="lesson-title">Lesson title</label>
+              <input id="lesson-title" type="text" />
+            </div>
+            <div class="row">
+              <label for="lesson-summary">Summary</label>
+              <textarea id="lesson-summary" style="min-height: 60px"></textarea>
+            </div>
+            <div class="row">
+              <label for="lesson-order">Sort order</label>
+              <input id="lesson-order" type="number" min="0" value="0" />
+            </div>
+            <div class="row">
+              <label for="lesson-video">Video URL (MP4 or YouTube)</label>
+              <input id="lesson-video" type="text" placeholder="https://..." />
+            </div>
+            <div class="row">
+              <label for="lesson-minutes">Duration (minutes)</label>
+              <input id="lesson-minutes" type="number" min="0" value="10" />
+            </div>
+            <input type="hidden" id="lesson-edit-id" />
+            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem">
+              <button type="button" class="btn btn-primary" id="save-lesson">Save lesson</button>
+              <button type="button" class="btn btn-ghost" id="cancel-lesson">Clear</button>
+            </div>
+          </div>
+          <ul id="lesson-list-admin" style="list-style: none; padding: 0; margin: 1rem 0 0"></ul>
+        </div>
+      </div>
+    </main>
+    <script src="/js/storage.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/nav.js"></script>
+    <script src="/js/admin.js"></script>
+  </body>
+</html>
